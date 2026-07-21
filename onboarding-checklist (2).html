@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WSPPeople · Onboarding Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6FB;
+    --card:#FFFFFF;
+    --navy:#101A3D;
+    --navy-soft:#1B2A5C;
+    --blue:#3B5FFF;
+    --blue-soft:#EEF1FF;
+    --green:#22C55E;
+    --green-soft:#E7F9EF;
+    --orange:#F5A623;
+    --orange-soft:#FFF4E0;
+    --purple:#8B5CF6;
+    --text-primary:#12172B;
+    --text-secondary:#6B7280;
+    --border:#E7EAF3;
+    --shadow:0 4px 18px rgba(16,26,61,0.06);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+
+  .topbar{
+    background:var(--navy);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 28px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:32px; height:32px;
+    border-radius:8px;
+    background:var(--blue);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins', sans-serif;
+    font-weight:700;
+    font-size:14px;
+  }
+  .brand-name{ font-family:'Poppins', sans-serif; font-weight:600; font-size:15px; letter-spacing:0.01em; }
+  .brand-sub{ font-size:11px; color:#9AA6D4; margin-top:1px; }
+  .topbar-right{ display:flex; align-items:center; gap:14px; }
+  .search{
+    background:var(--navy-soft);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:13px;
+    color:#B7C0E8;
+    display:flex; align-items:center; gap:8px;
+  }
+  .avatar-chip{
+    display:flex; align-items:center; gap:8px;
+    background:var(--navy-soft);
+    padding:6px 12px 6px 6px;
+    border-radius:999px;
+  }
+  .avatar-circle{
+    width:28px; height:28px; border-radius:50%;
+    background:linear-gradient(135deg, var(--blue), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:600;
+  }
+  .avatar-name{ font-size:12.5px; font-weight:600; line-height:1.1; }
+  .avatar-role{ font-size:10px; color:#9AA6D4; }
+
+  .page{ max-width:1040px; margin:0 auto; padding:28px 24px 60px; }
+  .greeting h1{ font-family:'Poppins', sans-serif; font-size:23px; font-weight:600; margin:0 0 4px; }
+  .greeting p{ font-size:13.5px; color:var(--text-secondary); margin:0 0 24px; }
+
+  .candidate-row{
+    display:flex; align-items:center; gap:10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 16px;
+    box-shadow:var(--shadow);
+    margin-bottom:22px;
+    max-width:420px;
+  }
+  .candidate-row label{ font-size:12px; color:var(--text-secondary); white-space:nowrap; }
+  .candidate-row input{
+    flex:1; border:none; outline:none;
+    font-family:'Poppins', sans-serif;
+    font-weight:600; font-size:14.5px;
+    color:var(--text-primary);
+    background:transparent;
+  }
+
+  .stat-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:20px; }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+    display:flex; align-items:flex-start; gap:12px;
+  }
+  .stat-icon{
+    width:38px; height:38px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:17px;
+  }
+  .stat-icon.blue{ background:var(--blue-soft); color:var(--blue); }
+  .stat-icon.green{ background:var(--green-soft); color:var(--green); }
+  .stat-icon.orange{ background:var(--orange-soft); color:var(--orange); }
+  .stat-label{ font-size:11.5px; color:var(--text-secondary); }
+  .stat-value{ font-family:'Poppins', sans-serif; font-size:20px; font-weight:700; margin-top:2px; }
+  .stat-note{ font-size:11px; color:var(--text-secondary); margin-top:1px; }
+
+  .main-grid{ display:grid; grid-template-columns:280px 1fr; gap:16px; align-items:start; }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:20px; }
+  .card-title{ font-family:'Poppins', sans-serif; font-weight:600; font-size:14.5px; margin:0 0 16px; }
+
+  .ring-wrap{ display:flex; flex-direction:column; align-items:center; }
+  .ring-svg{ width:150px; height:150px; }
+  .ring-pct{ font-family:'Poppins', sans-serif; font-weight:700; font-size:24px; fill:var(--blue); }
+  .ring-caption{ font-size:12px; color:var(--text-secondary); margin-top:6px; text-align:center; }
+  .ring-breakdown{ width:100%; margin-top:16px; border-top:1px solid var(--border); padding-top:14px; }
+  .ring-breakdown div{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-secondary); padding:4px 0; }
+  .ring-breakdown b{ color:var(--text-primary); font-weight:600; }
+
+  .check-row{ display:flex; align-items:flex-start; gap:12px; padding:12px 4px; border-bottom:1px solid var(--border); cursor:pointer; }
+  .check-row:last-child{ border-bottom:none; }
+  .check-circle{
+    width:22px; height:22px; border-radius:50%;
+    border:2px solid var(--border);
+    flex-shrink:0; margin-top:1px;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s, border-color .2s;
+  }
+  .check-circle svg{ width:12px; height:12px; opacity:0; transform:scale(.5); transition:opacity .2s, transform .2s; }
+  .check-row.done .check-circle{ background:var(--green); border-color:var(--green); }
+  .check-row.done .check-circle svg{ opacity:1; transform:scale(1); }
+  .check-title{ font-size:14px; font-weight:600; color:var(--text-primary); }
+  .check-row.done .check-title{ color:var(--text-secondary); text-decoration:line-through; text-decoration-color:var(--border); }
+  .check-desc{ font-size:12px; color:var(--text-secondary); margin-top:2px; }
+  .check-status{ margin-left:auto; font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; white-space:nowrap; align-self:center; }
+  .check-row.done .check-status{ background:var(--green-soft); color:var(--green); }
+  .check-row:not(.done) .check-status{ background:var(--orange-soft); color:var(--orange); }
+
+  .banner{
+    margin-top:16px;
+    background:linear-gradient(90deg, var(--navy), var(--navy-soft));
+    border-radius:14px;
+    padding:18px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+    color:#fff; flex-wrap:wrap; gap:12px;
+  }
+  .banner-title{ font-family:'Poppins', sans-serif; font-weight:600; font-size:15px; }
+  .banner-sub{ font-size:12px; color:#AEB8E6; margin-top:2px; }
+  .banner-badge{ background:var(--blue); font-size:12px; font-weight:600; padding:8px 16px; border-radius:999px; }
+
+  @media (max-width:720px){
+    .stat-grid{ grid-template-columns:1fr; }
+    .main-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">W</div>
+    <div>
+      <div class="brand-name">WSP TECH</div>
+      <div class="brand-sub">WSPPeople · HR &amp; Intern Management</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="search">🔍 Search anything</div>
+    <div class="avatar-chip">
+      <div class="avatar-circle">AZ</div>
+      <div>
+        <div class="avatar-name">Ajwa Zainab</div>
+        <div class="avatar-role">AI Intern</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="greeting">
+    <h1>Onboarding Checklist</h1>
+    <p id="dateLine">Track each new hire through the clearance steps below.</p>
+  </div>
+
+  <div class="candidate-row">
+    <label for="candidateName">Candidate</label>
+    <input id="candidateName" type="text" value="Ajwa Zainab">
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">📋</div>
+      <div>
+        <div class="stat-label">Steps Completed</div>
+        <div class="stat-value" id="statCompleted">0/6</div>
+        <div class="stat-note">Onboarding tasks</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div>
+        <div class="stat-label">Status</div>
+        <div class="stat-value" id="statStatus" style="font-size:16px;">Pending</div>
+        <div class="stat-note" id="statStatusNote">Not yet started</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🗂️</div>
+      <div>
+        <div class="stat-label">Documents on File</div>
+        <div class="stat-value" id="statDocs">0/2</div>
+        <div class="stat-note">CV &amp; CNIC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="card ring-wrap">
+      <p class="card-title" style="align-self:flex-start;">Clearance Progress</p>
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#EEF1FF" stroke-width="12"/>
+        <circle id="ringProgress" cx="60" cy="60" r="52" fill="none" stroke="#3B5FFF" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+          transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1);"/>
+        <text x="60" y="66" text-anchor="middle" class="ring-pct" id="ringText">0%</text>
+      </svg>
+      <div class="ring-caption">of onboarding steps cleared</div>
+      <div class="ring-breakdown">
+        <div><span>Completed</span><b id="bdDone">0</b></div>
+        <div><span>Remaining</span><b id="bdRemaining">6</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Onboarding Steps</p>
+      <div id="checklist"></div>
+    </div>
+
+  </div>
+
+  <div class="banner">
+    <div>
+      <div class="banner-title" id="bannerTitle">Onboarding in progress</div>
+      <div class="banner-sub" id="bannerSub">Complete the remaining steps to close this out.</div>
+    </div>
+    <div class="banner-badge" id="bannerBadge">0 / 6 cleared</div>
+  </div>
+
+</div>
+
+<script>
+  const steps = [
+    { title: "CV received", desc: "Candidate's CV logged and on file." },
+    { title: "CNIC received", desc: "Copy of CNIC collected for HR records." },
+    { title: "Offer letter sent", desc: "Formal offer dispatched to candidate." },
+    { title: "Account created", desc: "Company email and system access provisioned." },
+    { title: "Project assigned", desc: "Candidate mapped to a team and project." },
+    { title: "First task assigned", desc: "Initial task handed off to kick off ramp-up." }
+  ];
+
+  const checklist = document.getElementById('checklist');
+  const state = new Array(steps.length).fill(true);
+  const checkSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+  steps.forEach((step, i) => {
+    const row = document.createElement('div');
+    row.className = 'check-row done';
+    row.innerHTML = `
+      <span class="check-circle">${checkSVG}</span>
+      <span style="flex:1;">
+        <div class="check-title">${step.title}</div>
+        <div class="check-desc">${step.desc}</div>
+      </span>
+      <span class="check-status">Cleared</span>
+    `;
+    row.addEventListener('click', () => {
+      state[i] = !state[i];
+      row.classList.toggle('done', state[i]);
+      row.querySelector('.check-status').textContent = state[i] ? 'Cleared' : 'Pending';
+      update();
+    });
+    checklist.appendChild(row);
+  });
+
+  const CIRC = 2 * Math.PI * 52;
+
+  function update(){
+    const done = state.filter(Boolean).length;
+    const total = steps.length;
+    const pct = Math.round((done/total)*100);
+
+    document.getElementById('statCompleted').textContent = `${done}/${total}`;
+    document.getElementById('statStatus').textContent = done === total ? 'Complete' : done === 0 ? 'Pending' : 'In Progress';
+    document.getElementById('statStatusNote').textContent = done === total ? 'All steps cleared' : done === 0 ? 'Not yet started' : `${total - done} step(s) left`;
+
+    const docsDone = [state[0], state[1]].filter(Boolean).length;
+    document.getElementById('statDocs').textContent = `${docsDone}/2`;
+
+    document.getElementById('ringText').textContent = pct + '%';
+    document.getElementById('ringProgress').style.strokeDashoffset = CIRC - (CIRC * pct / 100);
+    document.getElementById('bdDone').textContent = done;
+    document.getElementById('bdRemaining').textContent = total - done;
+
+    document.getElementById('bannerBadge').textContent = `${done} / ${total} cleared`;
+    document.getElementById('bannerTitle').textContent = done === total ? 'Onboarding complete' : 'Onboarding in progress';
+    document.getElementById('bannerSub').textContent = done === total
+      ? 'All clearance steps are done — candidate is fully onboarded.'
+      : 'Complete the remaining steps to close this out.';
+  }
+
+  document.getElementById('dateLine').textContent =
+    'Today, ' + new Date().toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric', year:'numeric' });
+
+  update();
+</script>
+
+</body>
+</html>
